@@ -15,10 +15,15 @@ define game <Dragon Ball ASL>
   error <itemunwanted;#quest.error.charactername# doesn't want THAT!!>
   afterturn do <Clocker>
   collectables <Moves n=0 [You have made ! moves.]>
+  command <wait> do <WaitProc>
+  command <z> do <WaitProc>
 end define
 
 
-' This is the text displayed when the game is started:
+define procedure <WaitProc>
+msg <Time passes.>
+end define
+
 
 define text <intro>
 
@@ -72,5 +77,6 @@ define procedure <DendeSpeakProc>
 end define
 
 define procedure <VegetaSpeakProc>
-    msg <“I don't know what you want from me, Kakarott,” grumbles Vegeta.>
+    msg <“I don't know what you want from me, Kakarott,” grumbles Vegeta. __
+    “Stop wasting turns talking to me!”>
 end define
